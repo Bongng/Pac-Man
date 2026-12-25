@@ -1,4 +1,4 @@
-# Pac-Man (Java Swing)
+# Pac-Man
 
 Eine objektorientierte Umsetzung des Klassikers **Pac-Man** in Java mit Swing. Das Projekt trennt strikt zwischen Spiellogik (`core`), Datenmodell (`model`) und grafischer Darstellung (`view`).
 
@@ -14,39 +14,25 @@ Eine objektorientierte Umsetzung des Klassikers **Pac-Man** in Java mit Swing. D
 ```text
 src/
  ├── core/
- │    ├── Main.java          # Einstiegspunkt der Anwendung
- │    ├── GameEngine.java    # Game Loop, Kollisionen, Score & Spielzustand
- │    └── InputHandler.java  # Tastatursteuerung (Pfeiltasten & WASD)
+ │    ├── Main.java          
+ │    ├── GameEngine.java    
+ │    └── InputHandler.java  
  ├── model/
- │    ├── Direction.java     # Enum für Bewegungsrichtungen & Gegenrichtungen
- │    ├── Entity.java        # Abstrakte Basisklasse für Spielfiguren
- │    ├── Pacman.java        # Spieler-Klasse (Eingabe-Puffer, Leben, Score)
- │    ├── Ghost.java         # Geister-Klasse mit Zustandsautomat
- │    ├── TileType.java      # Enum für Feldtypen im Labyrinth
- │    └── Maze.java          # 2D-Array-Labyrinth & Level-Parser
+ │    ├── Direction.java     
+ │    ├── Entity.java        
+ │    ├── Pacman.java        
+ │    ├── Ghost.java         
+ │    ├── TileType.java      
+ │    └── Maze.java          
  └── view/
-      ├── GameWindow.java    # Hauptfenster & Timer-Steuerung
-      └── Renderer.java      # Zeichnet Labyrinth, Figuren, HUD & Overlays
+      ├── GameWindow.java    
+      └── Renderer.java      
 ```
 
 ## Voraussetzungen
 
 - **Java JDK 17 oder höher** (wegen Switch-Expressions und `yield`).
 - Keine externen Bibliotheken oder Frameworks erforderlich (nutzt ausschließlich Standard-JDK und Swing).
-
-## Kompilieren & Ausführen
-
-Im Projektverzeichnis ausführen:
-
-```bash
-# Alle Java-Dateien in den Ordner 'out' kompilieren
-javac -d out src/core/*.java src/model/*.java src/view/*.java
-
-# Spiel starten
-java -cp out core.Main
-```
-
-*(Alternativ kannst du den Ordner `src` in deiner IDE wie IntelliJ IDEA oder VS Code als Sources Root öffnen und `core.Main` direkt starten.)*
 
 ## Steuerung
 
@@ -56,17 +42,3 @@ java -cp out core.Main
 | `↓` / `S` | Nach unten bewegen |
 | `←` / `A` | Nach links bewegen |
 | `→` / `D` | Nach rechts bewegen |
-
-## Punktesystem
-
-- **Pellet (`.`):** +10 Punkte
-- **Power-Pellet (`o`):** +50 Punkte (Geister werden für 7 Sekunden blau und verwundbar)
-- **Geist fressen (im `FRIGHTENED`-Modus):** +200 Punkte
-
-## Mögliche Erweiterungen
-
-- Individuelles Zielverhalten für Blinky, Pinky, Inky und Clyde (z. B. über das Strategy-Pattern)
-- Mund-Animation für Pac-Man während der Bewegung
-- Neustart-Taste (`R` oder `Leertaste`) nach *Game Over* / *Gewonnen*
-- Soundeffekte über `javax.sound.sampled`
-- Laden mehrerer Level aus externen `.txt`-Dateien

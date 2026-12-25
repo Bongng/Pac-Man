@@ -26,11 +26,23 @@ public class Pacman extends Entity {
         this.nextDirection = Direction.NONE;
     }
 
-    public Direction getNextDirection() { return nextDirection; }
-    public void setNextDirection(Direction nextDirection) { this.nextDirection = nextDirection; }
+    public Direction getNextDirection() {
+        return nextDirection;
+    }
 
-    public int getLives() { return lives; }
-    public void setLives(int lives) { this.lives = lives; }
+    public void setNextDirection(Direction nextDirection) {
+        this.nextDirection = nextDirection;
+    }
 
-    public int getScore() { return score; }
+    public int getLives() {
+        return lives;
+    }
+
+    public void setLives(int lives) {
+        this.lives = lives;
+    }
+
+    public int getScore() {
+        return score;
+    }
 }
