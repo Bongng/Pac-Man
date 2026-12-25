@@ -86,7 +86,14 @@ public class Maze {
         }
     }
 
-    public int getRows() { return rows; }
-    public int getCols() { return cols; }
-    public int getPelletsRemaining() { return pelletsRemaining; }
+    public int getRows() {
+        return rows;
+    }
+    public int getCols() {
+        return cols;
+    }
+    public int getPelletsRemaining() {
+        return pelletsRemaining;
+    }
+
 }
