@@ -158,8 +158,8 @@ public class GameEngine {
     }
 
     private boolean isCentered(Entity e) {
-        return Math.abs(e.getX() - Math.round(e.getX())) < 0.12
-                && Math.abs(e.getY() - Math.round(e.getY())) < 0.12;
+        return Math.abs(e.getX() - Math.round(e.getX())) <= e.getSpeed() * 0.6
+                && Math.abs(e.getY() - Math.round(e.getY())) <= e.getSpeed() * 0.6;
     }
 
     private boolean canMove(Entity e, Direction dir) {
