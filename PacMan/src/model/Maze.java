@@ -6,8 +6,7 @@ public class Maze {
     private final int cols;
     private int pelletsRemaining;
 
-    // Beispiel-Layout (kannst du später beliebig erweitern)
-    // # = Wand, . = Punkt, o = Power-Pellet, - = Geister-Tür, ' ' = leer
+
     private static final String[] DEFAULT_LAYOUT = {
             "###################",
             "#o.......#.......o#",
@@ -67,7 +66,7 @@ public class Maze {
 
     public boolean isWall(int col, int row) {
         if (row < 0 || row >= rows || col < 0 || col >= cols) {
-            return false; // Ermöglicht Tunnel links/rechts (Wrapping)
+            return false;
         }
         return tiles[row][col] == TileType.WALL;
     }

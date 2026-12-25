@@ -3,10 +3,10 @@ package model;
 public class Ghost extends Entity {
 
     public enum GhostState {
-        CHASE,      // Jagt Pac-Man
-        SCATTER,    // Läuft in seine eigene Ecke
-        FRIGHTENED, // Blau & verwundbar (nach Power-Pellet)
-        EATEN       // Nur noch Augen, rennt zurück zum Spawn
+        CHASE,
+        SCATTER,
+        FRIGHTENED,
+        EATEN
     }
 
     private final String name;
@@ -18,14 +18,13 @@ public class Ghost extends Entity {
         super(startX, startY, baseSpeed);
         this.name = name;
         this.baseSpeed = baseSpeed;
-        this.frightenedSpeed = baseSpeed * 0.6; // Etwas langsamer, wenn verwundbar
+        this.frightenedSpeed = baseSpeed * 0.6;
         this.state = GhostState.SCATTER;
     }
 
     public void setState(GhostState newState) {
         this.state = newState;
 
-        // Geschwindigkeit und ggf. Richtungswechsel automatisch anpassen
         switch (newState) {
             case FRIGHTENED -> {
                 this.speed = frightenedSpeed;
@@ -43,7 +42,6 @@ public class Ghost extends Entity {
         this.speed = baseSpeed;
     }
 
-    // Getter
     public String getName() { return name; }
     public GhostState getState() { return state; }
 }

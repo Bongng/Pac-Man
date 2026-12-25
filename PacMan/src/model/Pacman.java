@@ -26,7 +26,6 @@ public class Pacman extends Entity {
         this.nextDirection = Direction.NONE;
     }
 
-    // Getter & Setter
     public Direction getNextDirection() { return nextDirection; }
     public void setNextDirection(Direction nextDirection) { this.nextDirection = nextDirection; }
 
