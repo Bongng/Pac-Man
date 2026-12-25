@@ -15,12 +15,11 @@ public class GameEngine {
     private final Pacman pacman;
     private final List<Ghost> ghosts;
     private GameState state;
-    private double frightenedTimer; // Restzeit für Power-Pellet in Sekunden
+    private double frightenedTimer;
     private final Random random = new Random();
 
     public GameEngine() {
         this.maze = new Maze();
-        // Startpositionen passend zum DEFAULT_LAYOUT (Spalte, Zeile, Geschwindigkeit)
         this.pacman = new Pacman(9, 15, 0.1);
         this.ghosts = new ArrayList<>();
         this.ghosts.add(new Ghost("Blinky", 9, 7, 0.08));
@@ -29,11 +28,9 @@ public class GameEngine {
         this.frightenedTimer = 0;
     }
 
-    // Wird einmal pro Frame von deiner Game Loop aufgerufen (z.B. 60x pro Sekunde)
     public void update(double deltaSeconds) {
         if (state != GameState.RUNNING) return;
 
-        // Timer für Power-Pellet herunterzählen
         if (frightenedTimer > 0) {
             frightenedTimer -= deltaSeconds;
             if (frightenedTimer <= 0) {
@@ -55,21 +52,30 @@ public class GameEngine {
     }
 
     private void updatePacman() {
-        // 1. Prüfen, ob Pac-Man in die gewünschte (gepufferte) Richtung abbiegen kann
         Direction next = pacman.getNextDirection();
-        if (next != Direction.NONE && isCentered(pacman) && canMove(pacman, next)) {
+        Direction current = pacman.getDirection();
+
+        if (next != Direction.NONE && next == current.opposite()) {
             pacman.setDirection(next);
+            current = next;
         }
 
-        // 2. Bewegen, falls der Weg in die aktuelle Richtung frei ist
-        if (canMove(pacman, pacman.getDirection())) {
-            pacman.move();
-            handleTunnelWrap(pacman);
-        } else if (isCentered(pacman)) {
-            pacman.setDirection(Direction.NONE);
+        if (next != Direction.NONE && next != current && isCentered(pacman) && canMove(pacman, next)) {
+            snapToGrid(pacman);
+            pacman.setDirection(next);
+            current = next;
         }
 
-        // 3. Punkte einsammeln
+        if (current != Direction.NONE) {
+            if (canMove(pacman, current)) {
+                pacman.move();
+                handleTunnelWrap(pacman);
+            } else {
+                snapToGrid(pacman);
+                pacman.setDirection(Direction.NONE);
+            }
+        }
+
         int col = (int) Math.round(pacman.getX());
         int row = (int) Math.round(pacman.getY());
         TileType tile = maze.getTile(col, row);
@@ -86,25 +92,42 @@ public class GameEngine {
 
     private void updateGhosts() {
         for (Ghost ghost : ghosts) {
-            // Einfache KI: An Gitter-Zentren eine neue freie Richtung wählen (nicht sofort umdrehen)
-            if (isCentered(ghost) || !canMove(ghost, ghost.getDirection())) {
+            boolean centered = isCentered(ghost);
+            boolean blocked = !canMove(ghost, ghost.getDirection());
+
+            if (centered || blocked) {
+                if (blocked) {
+                    snapToGrid(ghost);
+                }
                 List<Direction> options = getValidDirections(ghost);
                 if (!options.isEmpty()) {
-                    // Vermeide es, sofort umzudrehen, außer es ist eine Sackgasse
                     Direction opposite = ghost.getDirection().opposite();
                     if (options.size() > 1) {
                         options.remove(opposite);
                     }
-                    ghost.setDirection(options.get(random.nextInt(options.size())));
+                    Direction chosen = options.get(random.nextInt(options.size()));
+                    if (chosen != ghost.getDirection()) {
+                        snapToGrid(ghost);
+                        ghost.setDirection(chosen);
+                    }
                 }
             }
 
             if (canMove(ghost, ghost.getDirection())) {
                 ghost.move();
                 handleTunnelWrap(ghost);
+            } else {
+                snapToGrid(ghost);
             }
         }
     }
+
+    private void snapToGrid(Entity e) {
+        e.setX(Math.round(e.getX()));
+        e.setY(Math.round(e.getY()));
+    }
+
+
 
     private void checkGhostCollisions() {
         for (Ghost ghost : ghosts) {
@@ -128,7 +151,7 @@ public class GameEngine {
     }
 
     private void activatePowerPellet() {
-        frightenedTimer = 7.0; // 7 Sekunden lang blau
+        frightenedTimer = 7.0;
         for (Ghost g : ghosts) {
             g.setState(Ghost.GhostState.FRIGHTENED);
         }
@@ -159,9 +182,19 @@ public class GameEngine {
         else if (e.getX() > maze.getCols() - 0.5) e.setX(-0.5);
     }
 
-    // Getter für die View / den Renderer
-    public Maze getMaze() { return maze; }
-    public Pacman getPacman() { return pacman; }
-    public List<Ghost> getGhosts() { return ghosts; }
-    public GameState getState() { return state; }
+    public Maze getMaze() {
+        return maze;
+    }
+
+    public Pacman getPacman() {
+        return pacman;
+    }
+
+    public List<Ghost> getGhosts() {
+        return ghosts;
+    }
+
+    public GameState getState() {
+        return state;
+    }
 }
