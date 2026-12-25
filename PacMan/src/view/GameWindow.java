@@ -19,7 +19,7 @@ public class GameWindow extends JFrame {
 
         setTitle("Pac-Man");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setResizable(false);
+        setResizable(true);
         add(renderer);
         pack();
         setLocationRelativeTo(null);
