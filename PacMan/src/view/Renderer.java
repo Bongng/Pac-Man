@@ -92,7 +92,7 @@ public class Renderer extends JPanel {
         int px = offsetX + (int) Math.round(p.getX() * tileSize);
         int py = offsetY + (int) Math.round(p.getY() * tileSize);
 
-        int startAngle = switch (p.getDirection()) {
+        int startAngle = switch (p.getFacingDirection()) {
             case RIGHT, NONE -> 45;
             case UP -> 135;
             case LEFT -> 225;
