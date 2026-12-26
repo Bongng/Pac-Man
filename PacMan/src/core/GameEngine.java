@@ -11,19 +11,26 @@ public class GameEngine {
         RUNNING, GAME_OVER, WON
     }
 
-    private final Maze maze;
-    private final Pacman pacman;
+    private Maze maze;
+    private Pacman pacman;
     private final List<Ghost> ghosts;
     private GameState state;
     private double frightenedTimer;
     private final Random random = new Random();
 
     public GameEngine() {
+        this.ghosts = new ArrayList<>();
+        reset();
+    }
+
+    public void reset() {
         this.maze = new Maze();
         this.pacman = new Pacman(9, 15, 0.1);
-        this.ghosts = new ArrayList<>();
-        this.ghosts.add(new Ghost("Blinky", 9, 7, 0.08));
-        this.ghosts.add(new Ghost("Pinky", 9, 9, 0.08));
+        this.ghosts.clear();
+        this.ghosts.add(new Ghost("Blinky", 9, 7, 0.08));  // vor dem Haus
+        this.ghosts.add(new Ghost("Pinky",  9, 9, 0.08));  // im Haus (Mitte)
+        this.ghosts.add(new Ghost("Inky",   8, 9, 0.08));  // im Haus (links)
+        this.ghosts.add(new Ghost("Clyde", 10, 9, 0.08));  // im Haus (rechts)
         this.state = GameState.RUNNING;
         this.frightenedTimer = 0;
     }
