@@ -6,10 +6,10 @@ Eine klassische **Pac-Man**-Implementierung in Java mit Swing, Anti-Aliasing-Gra
 
 - **Dynamisch skalierbares Spielfeld:** Die Kachelgröße passt sich automatisch der Fenstergröße an (`Renderer`), inklusive zentrierter Darstellung.
 - **Reaktionsschnelle Steuerung:** Gepufferte Richtungseingaben (`nextDirection`) sorgen dafür, dass Kurven flüssig genommen werden, sobald Pac-Man zentriert auf einer Kachel steht.
-- **Geister-KI & Zustände:** Zwei Geister (*Blinky* und *Pinky*) mit verschiedenen Zuständen (`CHASE`, `SCATTER`, `FRIGHTENED`, `EATEN`).
+- **Geister-KI & Zustände:** Vier Geister (`Blinky`, `Pinky`, `Inky` und `Clyde`) mit verschiedenen Zuständen (`CHASE`, `SCATTER`, `FRIGHTENED`, `EATEN`).
 - **Power-Pellets:** Schalten die Geister für **7 Sekunden** in den `FRIGHTENED`-Modus (verlangsamt, blau gefärbt und fressbar für Bonuspunkte).
 - **Tunnel-Wrap:** Verlassen Pac-Man oder ein Geist das Spielfeld seitlich, erscheinen sie auf der gegenüberliegenden Seite wieder.
-- **HUD & Overlays:** Anzeige von Punktestand und Leben sowie Endbildschirmen für `GEWONNEN!` und `GAME OVER`.
+- **HUD & Overlays:** Anzeige von Punktestand und Leben, Endbildschirmen für `GEWONNEN!` und `GAME OVER` sowie einem „Nochmal spielen“-Button nach dem Sieg.
 
 ## Steuerung
 
